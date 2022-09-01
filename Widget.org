@@ -2,7 +2,7 @@ This is an example of a page with embedded widget: [[https://github.com/Talkamat
 
 The HTML page contains:
 1. Style overrides, that control the position of the widget and how widget looks.
-2. ~<div>~ block with the following settings for the widget:
+2. ~<div id="tala-speech">~ block with the following settings for the widget:
   - ~data-tdm-endpoint~ :: TDM endpoint
   - ~data-tts-voice~ (default: ~en-US~) :: TTS voice search string, typically contains language code, e.g. ~sv-SE, SofieNeural~
   - ~data-tts-lexicon~ :: TTS lexicon URL
