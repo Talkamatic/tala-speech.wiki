@@ -2,14 +2,16 @@ This is an example of a page with embedded widget: [[https://github.com/Talkamat
 
 The HTML page contains:
 1. Style overrides, that control the position of the widget and how widget looks.
-2. ~<div id="tala-speech">~ block with the following settings for the widget:
-  - ~data-tdm-endpoint~ :: TDM endpoint
-  - ~data-tts-voice~ (default: ~en-US~) :: TTS voice search string, typically contains language code, e.g. ~sv-SE, SofieNeural~
-  - ~data-tts-lexicon~ :: TTS lexicon URL
-  - ~data-asr-language~ (default: ~en-US~) :: ASR language
-  - ~data-azure-key~ :: Azure subscription key (TBD: needs to be encrypted)
-  - ~data-complete-timeout~ (default: 0) :: Speech-complete timeout (for how long widget should wait for new input after user stops     speaking)
+2. ~<div id="root">~ block with the following settings for the widget:
+   - ~data-tdm-endpoint~ :: TDM endpoint
+   - ~data-tts-voice~ (default: ~en-US~) :: TTS voice search string, typically contains language code, e.g. ~sv-SE, SofieNeural~
+   - ~data-tts-lexicon~ :: TTS lexicon URL
+   - ~data-asr-language~ (default: ~en-US~) :: ASR language
+   - ~data-azure-key~ :: Azure subscription key (TBD: needs to be encrypted)
+   - ~data-complete-timeout~ (default: 0) :: Speech-complete timeout (for how long widget should wait for new input after user stops     speaking)
+   - ~data-i18n-click-to-start, data-i18n-click-to-continue, data-i18n-speaking, data-i18n-listening~ :: localisations
+     of system prompts, such as "Click-to-Start"
 3. ~<script>~ block with a few examples that concern turning the pages of a book:
-  - List of available pages
-  - Custom event of turning a page. Widget reacts to turning the pages of a book. This should be ~CustomEvent~, e.g. ~CustomEvent('turnpage', {"pageNumber": 1, "dddName": "page_1"})~
-  - Widget also sends available DDDs (dialogue domain descriptions) to the page as an event with a name ~setAvailableDDDs~. Page can listen to this event to check which pages have DDDs attached to them.
+   - List of available pages
+   - Custom event of turning a page. Widget reacts to turning the pages of a book. This should be ~CustomEvent~, e.g. ~CustomEvent('turnpage', {"pageNumber": 1, "dddName": "page_1"})~
+   - Widget also sends available DDDs (dialogue domain descriptions) to the page as an event with a name ~setAvailableDDDs~. Page can listen to this event to check which pages have DDDs attached to them.
