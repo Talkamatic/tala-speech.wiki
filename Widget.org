@@ -7,7 +7,10 @@ The HTML page contains:
    - ~data-tts-voice~ (default: ~en-US~) :: TTS voice search string, typically contains language code, e.g. ~sv-SE, SofieNeural~
    - ~data-tts-lexicon~ :: TTS lexicon URL
    - ~data-asr-language~ (default: ~en-US~) :: ASR language
-   - ~data-azure-key~ :: Azure subscription key (TBD: needs to be encrypted)
+   - ~data-azure-key~ :: Azure subscription key (takes priority over the
+     token --- ~data-azure-authorization-token~), not needed if the token
+     is specified.
+   - ~data-azure-authorization-token~ :: Azure token
    - ~data-complete-timeout~ (default: 0) :: Speech-complete timeout (for how long widget should wait for new input after user stops     speaking)
    - ~data-i18n-click-to-start, data-i18n-click-to-continue, data-i18n-speaking, data-i18n-listening~ :: localisations
      of system prompts, such as "Click-to-Start"
