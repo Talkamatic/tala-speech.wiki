@@ -12,6 +12,9 @@ The HTML page contains:
      is specified.
    - ~data-azure-authorization-token~ :: Azure token
    - ~data-complete-timeout~ (default: 0) :: Speech-complete timeout (for how long widget should wait for new input after user stops     speaking)
+   - ~data-click-to-skip~ (default: false) :: "true" -- on CLICK event
+     speech synthesis skips the utterance, "false" -- TTS interrupts and
+     then, after another click, re-starts the utterance.
    - ~data-i18n-click-to-start, data-i18n-click-to-continue, data-i18n-speaking, data-i18n-listening~ :: localisations
      of system prompts, such as "Click-to-Start"
 3. ~<script>~ block with a few examples that concern turning the pages of a book:
