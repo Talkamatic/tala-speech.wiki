@@ -18,8 +18,15 @@ stateDiagram
     [*] --> initialise
     initialise --> ready
     state ready {
-      direction LR
       [*] --> idle
+      state speaking {
+         [*] --> go*
+         paused*
+      }
+      idle --> speaking
+      speaking --> idle
+      recognising* --> idle
+      recognising* --> waitForRecogniser
       idle --> waitForRecogniser      
       waitForRecogniser --> recognising*
       state recognising* {
@@ -30,14 +37,7 @@ stateDiagram
          final
          pause* 
       }
-      state speaking {
-         [*] --> go*
-         paused*
-      }
-      idle --> speaking
-      speaking --> idle
-      recognising* --> idle
-      recognising* --> waitForRecogniser
+
     }
     }
 
