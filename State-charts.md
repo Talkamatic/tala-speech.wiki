@@ -30,8 +30,12 @@ stateDiagram
          final
          pause* 
       }
-      idle --> speaking*
-      speaking* --> idle
+      state speaking {
+         [*] --> go*
+         pause*
+      }
+      idle --> speaking
+      speaking --> idle
       recognising* --> idle
       recognising* --> waitForRecogniser
     }
