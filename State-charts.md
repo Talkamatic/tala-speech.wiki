@@ -32,7 +32,7 @@ stateDiagram
       }
       state speaking {
          [*] --> go*
-         pause*
+         paused*
       }
       idle --> speaking
       speaking --> idle
