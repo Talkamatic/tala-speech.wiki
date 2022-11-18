@@ -52,5 +52,7 @@ stateDiagram
     getPages --> fail
     idle* --> init*
     init* --> tdm
+    tdm --> end*
+    end* --> tdm
     }
 ```
