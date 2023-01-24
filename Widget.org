@@ -12,7 +12,7 @@ The HTML page contains:
      token --- ~data-azure-authorization-token~), not needed if the token
      is specified.
    - ~data-azure-authorization-token~ :: Azure token
-   - ~data-complete-timeout~ (default: 0) :: Speech-complete timeout (for how long widget should wait for new input after user stops     speaking)
+   - ~data-complete-timeout~ (default: 0) :: Speech-complete timeout (for how long widget should wait for new input after user stops     speaking, milliseconds)
    - ~data-click-to-skip~ (default: false) :: "true" -- on CLICK event
      speech synthesis skips the utterance, "false" -- TTS interrupts and
      then, after another click, re-starts the utterance.
