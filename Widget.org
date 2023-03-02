@@ -2,16 +2,16 @@ This is an example of a page with embedded widget: [[https://github.com/Talkamat
 
 The HTML page contains:
 1. Style overrides, that control the position of the widget and how widget looks.
-2. ~<div id="root">~ block with the following settings for the widget:
+2. ~<div id="tala-speech">~ block with the following settings for the widget:
    - ~data-device-id~ (default: ~tala-speech-default~) :: Device identifier
    - ~data-tdm-endpoint~ :: TDM endpoint
    - ~data-tts-voice~ (default: ~en-US~) :: TTS voice search string, typically contains language code, e.g. ~sv-SE, SofieNeural~
    - ~data-tts-lexicon~ :: TTS lexicon URL
    - ~data-asr-language~ (default: ~en-US~) :: ASR language
-   - ~data-azure-key~ :: Azure subscription key (takes priority over the
-     token --- ~data-azure-authorization-token~), not needed if the token
-     is specified.
-   - ~data-azure-authorization-token~ :: Azure token
+   - ~data-azure-key~  :: Azure subscription key (takes priority over the
+     token --- ~data-azure-authorization-token~)
+   - ~data-azure-proxy-url~  :: URL for getting Azure tokens through proxy
+   - ~data-azure-authorization-token~  :: Azure token. If more than one way of getting a token is specified, the precedence is the following: explicit token (left for backward capability) > proxy url > azure key. Tokens which are set explicitly are not renewed.
    - ~data-complete-timeout~ (default: 0) :: Speech-complete timeout (for how long widget should wait for new input after user stops     speaking, milliseconds)
    - ~data-click-to-skip~ (default: false) :: "true" -- on CLICK event
      speech synthesis skips the utterance, "false" -- TTS interrupts and
@@ -22,3 +22,6 @@ The HTML page contains:
    - List of available pages
    - Custom event of turning a page. Widget reacts to turning the pages of a book. This should be ~CustomEvent~, e.g. ~CustomEvent('turnpage', {"pageNumber": 1, "dddName": "page_1"})~
    - Widget also sends available DDDs (dialogue domain descriptions) to the page as an event with a name ~setAvailableDDDs~. Page can listen to this event to check which pages have DDDs attached to them.
+
+
+
